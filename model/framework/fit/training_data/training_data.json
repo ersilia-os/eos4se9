@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos4se9",
+  "slug": "smiles2iupac",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The names it learned from were written by a commercial program, OpenEye's Lexichem, not by people. The authors' exact list was not published, but PubChem offers the same kind of SMILES and names.",
+  "licence_note": "PubChem sets no single licence, hence NOASSERTION, as in the October record.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pubchem-smiles-iupac",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "PubChem compounds with their IUPAC names, as used for STOUT V2, experiment 2",
+      "n_compounds": 110000000,
+      "label_type": "none",
+      "label_rule": "IUPAC name written by OpenEye Lexichem",
+      "label_origin": "computed",
+      "reason_code": "public_dataset",
+      "reason": "Public files on PubChem's server, 1.9 GB for the names alone.",
+      "dataset_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/",
+      "source_key": "CID-SMILES.gz and CID-IUPAC.gz",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "database-terms",
+      "evidence": "The shipped tokenizer counted 109,799,211 SMILES and the maximum length is 602. This fits experiment 2 of the STOUT V2 paper (PMC11673719): 110 million PubChem molecules of up to 600 characters. The experiment with ZINC15 had about 1 billion. Read on 2026-12-24 without loading the files.",
+      "confidence": "high",
+      "note": "PubChem changes over time, so today's files are not exactly the ones used. The model page cites the first STOUT paper."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
